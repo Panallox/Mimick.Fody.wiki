@@ -142,7 +142,7 @@ public class Example
 }
 ```
 
-> Notice: For more information, see the !TBC page
+> Notice: For more information, see the [Values](https://github.com/Epoque1/Mimick.Fody/wiki/Values) page
 
 ## Disposable
 
