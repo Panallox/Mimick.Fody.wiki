@@ -12,6 +12,8 @@ All attributes in the Mimick framework support implicit inheritance. This means 
 public class ValidIntegerAttribute : Attribute { }
 ```
 
+# Framework
+
 ## Configuration
 
 Registers the associated class as a configuration provider for the Mimick framework. During framework initialization, any classes which have been marked with this attribute will be processed for components.
@@ -143,6 +145,128 @@ public class Example
 ```
 
 > Notice: For more information, see the [Values](https://github.com/Epoque1/Mimick.Fody/wiki/Values) page
+
+# Contracts
+
+## NotNull
+
+Indicates that the associated property or parameter should not be provided a `null` value, and throws an `ArgumentNullException` when an invalid value is provided.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [NotNull]
+    public string Name { get; set; }
+
+    public void Validate([NotNull] string name) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+## NotEmpty
+
+Indicates that the associated property or parameter should not be provided a `null` or empty value, and throws an `ArgumentNullException` when an invalid value is provided.
+
+The attribute supports validation against `string`, `StringBuilder`, `Array`, `IList`, `ICollection` and `IEnumerable` argument types. If an argument being validated does not match one of these types the argument will not be validated.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [NotEmpty]
+    public List<string> Names { get; set; }
+
+    public void Validate([NotEmpty] string name) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+## Minimum
+
+Indicates that the associated property or parameter should not be below a configuration minimum value, and throws an `ArgumentOutOfRangeException` when an invalid value is provided.
+
+The attribute supports validation against `sbyte`, `byte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `float` and `double` values. If an argument being validated does not match one of these types the validation will throw an `ArgumentException`.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [Minimum(0)]
+    public int Age { get; set; }
+
+    public void Validate([Maximum(0.0)] double miles) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+## Maximum
+
+Indicates that the associated property or parameter should not exceed a configured maximum value, and throws an `ArgumentOutOfRangeException` when an invalid value is provided.
+
+The attribute supports validation against `sbyte`, `byte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `float` and `double` values. If an argument being validated does not match one of these types the validation will throw an `ArgumentException`.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [Maximum(130)]
+    public int Age { get; set; }
+
+    public void Validate([Maximum(1000.0)] double miles) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+## MinLength
+
+Indicates that the associated property or parameter should have a minimum count or length of the configured amount, and throws an `ArgumentOutOfRangeException` when an invalid value is provided.
+
+The attribute supports validation against `string`, `StringBuilder`, `Array`, `IList`, `ICollection` and `IEnumerable` argument types. If an argument being validated does not match one of these types the argument will not be validated. If an argument is provided a `null` value then an `ArgumentNullException` is thrown.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [MinLength(2)]
+    public string Name { get; set; }
+
+    public void Validate([MinLength(2)] List<string> parents) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+## MaxLength
+
+Indicates that the associated property or parameter should not exceed a configured maximum count or length, and throws an `ArgumentOutOfRangeException` when an invalid value is provided.
+
+The attribute supports validation against `string`, `StringBuilder`, `Array`, `IList`, `ICollection` and `IEnumerable` argument types. If an argument being validated does not match one of these types the argument will not be validated. If an argument is provided a `null` value then the validation passes.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [MaxLength(100)]
+    public string Name { get; set; }
+
+    public void Validate([MaxLength(8)] List<string> parents) { }
+}
+```
+
+> Notice: The attribute can also be applied at method level to check all arguments
+
+# Implements
 
 ## Disposable
 
