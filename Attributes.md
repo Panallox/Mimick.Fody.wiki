@@ -26,6 +26,29 @@ public class CustomConfiguration
 {
     [Component]
     public Service CustomService() => new Service();
+
+    [Provide("Custom.Config")]
+    public string GetCustomConfig() => "Test";
+}
+```
+
+## Provide
+
+Indicates that the associated method or property should provide a configuration value with the provided variable name. Associated methods should not declare any required parameters, and associated properties should not provide an indexer.
+
+The attribute must provide a configuration name which the member provides, and will only be detected in classes which have been decorated with the `Configuration` attribute.
+
+**Example**
+
+```csharp
+[Configuration]
+public class Example
+{
+    [Provide("application.name")]
+    public string ApplicationName => "Example Application";
+
+    [Provide("application.id")]
+    public int GetApplicationId() => 123456;
 }
 ```
 
