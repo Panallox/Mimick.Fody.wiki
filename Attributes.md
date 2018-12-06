@@ -162,7 +162,7 @@ public class Example
     [Value("'Formulated = ' + (10 + 3 * 5 + 10 / 2) + '!'")]
     private string concatenated;
 
-    [Value("{\\Configurations\ElementName")]
+    [Value("{\\Configurations\ElementName}")]
     private string configured;
 }
 ```
