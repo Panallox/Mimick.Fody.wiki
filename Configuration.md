@@ -55,3 +55,94 @@ public class CustomConfiguration
     public Service GetSecondCustomService() => new Service();
 }
 ```
+
+# Configuration Sources
+
+A configuration source is a resource descriptor which provides configuration values from an origin. Unlike configuration classes, a configuration source can be loaded from a resource file, and can be reloaded manually or based on an expiry period.
+
+Configuration sources are added through the `IConfigurationContext` interface, which is exposed through the `IFrameworkContext` interface. Configuration sources can be added at run-time dynamically, but ideally should be added before the framework has been initialized.
+
+## KeyValueConfigurationSource
+
+The key-value configuration source allows for an `IDictionary<string, string>` value to be used as a configuration container. The dictionary is mutable, meaning that any changes made to the dictionary after the configuration source is created will reflect immediately.
+
+```csharp
+var dictionary = new Dictionary<string, string>();
+dictionary.Add("Key1", "Value1");
+dictionary.Add("Key2", "Value2");
+
+configurations.Register(new KeyValueConfigurationSource(dictionary));
+
+var value1 = configurations.Resolve("Key1"); // Value1
+var value2 = configurations.Resolve("Key2"); // Value2
+```
+
+## XmlConfigurationSource
+
+The XML configuration source consumes either an `XmlDocument` object, `string` file path, or a `Stream` resource. The values of the configurations within the source are resolved using standard XPath notation, as described below.
+
+#### Document
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Configurations>
+    <Key1>Value1</Key1>
+    <Key2>Value2</Key2>
+</Configurations>
+```
+
+#### Configuration
+
+```csharp
+var document = new XmlDocument();
+document.Load("/path/to/document.xml");
+
+configurations.Register(new XmlConfigurationSource(document));
+
+var value1 = configurations.Resolve("//Configurations/Key1"); // Value1
+var value2 = configurations.Resolve("//Configurations/Key2"); // Value2
+```
+
+## JsonConfigurationSource
+
+The JSON configuration source consumes either a `string` file path or a `Stream` resource. The values of the configurations within the source are resolved using property paths separated by period (`.`) symbols, as described below.
+
+#### Document
+
+```json
+{ "Configurations": { "Key1": "Value1", "Key2": "Value2" } }
+```
+
+#### Configuration
+
+```csharp
+configurations.Register(new JsonConfigurationSource("/path/to/document.json"));
+
+var value1 = configurations.Resolve("Configurations.Key1"); // Value1
+var value2 = configurations.Resolve("Configurations.Key2"); // Value2
+```
+
+> This requires the add-in `Mimick.Config.Json` which has a dependency on `Newtonsoft.Json`
+
+### YamlConfigurationSource
+
+The YAML configuration source functions similar to the JSON configuration source, except that the source document must be a valid YAML document. The same configuration selector must be used.
+
+#### Document
+
+```yaml
+Configurations:
+  Key1: Value1
+  Key2: Value2
+```
+
+### Configuration
+
+```csharp
+configurations.Register(new YamlConfigurationSource("/path/to/document.yaml"));
+
+var value1 = configurations.Resolve("Configurations.Key1"); // Value1
+var value2 = configurations.Resolve("Configurations.Key2"); // Value2
+```
+
+> This requires the add-in `Mimick.Config.Yaml` which has a dependency on `YamlDotNet.Signed`
