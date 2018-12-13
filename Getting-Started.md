@@ -46,4 +46,4 @@ The `IConfigurationContext` interface instance provides methods for registering 
 IComponentContext components = context.ComponentContext;
 ```
 
-The `IComponentContext` interface instance provides methods for registering classes as components of the framework. 
+The `IComponentContext` interface instance provides methods for registering classes as components of the framework. If the containing assembly is not registered, any classes decorated with `Component` will not be registered. For more information on configuring the `IComponentContext`, refer to the [Components](https://github.com/Epoque1/Mimick.Fody/wiki/Components) page.
