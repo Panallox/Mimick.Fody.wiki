@@ -47,3 +47,19 @@ IComponentContext components = context.ComponentContext;
 ```
 
 The `IComponentContext` interface instance provides methods for registering classes as components of the framework. If the containing assembly is not registered, any classes decorated with `Component` will not be registered. For more information on configuring the `IComponentContext`, refer to the [Components](https://github.com/Epoque1/Mimick.Fody/wiki/Components) page.
+
+## Initialization
+
+```csharp
+context.Initialize();
+```
+
+When the framework contexts have been configured the framework must be initialized by calling the `Initialize()` method which will create all of the components required. This process will load configuration sources and classes, register components, and start the task context.
+
+## Shutdown
+
+```csharp
+context.Dispose();
+```
+
+When the application is shutting down the framework should be released in order to terminate the task context, release configuration sources and destroy components. The framework can be released by calling the `Dispose()` method.
