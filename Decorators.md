@@ -43,7 +43,7 @@ public class Test : IComparable
 An attribute which provides some options for an implemented decorator attribute which controls how the attribute is created and behaves. The attribute is mostly used for defining how an attribute is created and stored, but also exposes other options for method and parameter interceptors, and inlining.
 
 ```csharp
-[CompilationOptions(Inlining = Inlining.None, Scope = Scope.Instanced)]
+[CompilationOptions(Inlining = Inlining.None, Scope = AttributeScope.Instanced)]
 public class TestAttribute : Attribute
 {
 }
