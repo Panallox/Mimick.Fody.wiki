@@ -289,6 +289,88 @@ public class Example
 
 > Notice: The attribute can also be applied at method level to check all arguments
 
+# Actions
+
+## LowerCase
+
+Indicates that the associated property, parameter or method return value should have it's content converted to lower-case. The attribute supports `string` and `StringBuilder` value types.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [LowerCase]
+    public string Name { get; set; }
+
+    public void Execute([LowerCase] string name) { }
+}
+```
+
+## Replace
+
+Indicates that the associated property, parameter or method return value should have matched content replaced with an alternative. The attribute supports `string` and `StringBuilder` value types, and requires a valid regular expression and valid replacement value.
+
+```csharp
+public class Example
+{
+    [Replace("[^\w\s]", "")]
+    public string Name { get; set; }
+
+    public void Execute([Replace("[^\d]", "") String id) { }
+}
+```
+
+## Round
+
+Indicates that the associated property, parameter or method return value should have the value rounded to the nearest decimal place. The attribute supports `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `float` and `double` value types.
+
+The attribute also supports providing either or both of the number of decimal places to round to, and the rounding mode to use. The default number of decimal places is `0`, and the default rounding mode is `AwayFromZero`.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [Round(2)]
+    public double Size { get; set; }
+
+    public void Execute([Round(MidpointRounding.ToEven)] double progress) { }
+}
+```
+
+## Trim
+
+Indicates that the associated property, parameter or method return value should have it's content trimmed. The attribute supports `string` and `StringBuilder` value types.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [Trim]
+    public string Name { get; set; }
+
+    public void Execute([Trim] string name) { }
+}
+```
+
+## UpperCase
+
+Indicates that the associated property, parameter or method return value should have it's content converted to upper-case. The attribute supports `string` and `StringBuilder` value types.
+
+**Example**
+
+```csharp
+public class Example
+{
+    [UpperCase]
+    public string Name { get; set; }
+
+    public void Execute([UpperCase] string name) { }
+}
+```
+
 # Implements
 
 ## Disposable
